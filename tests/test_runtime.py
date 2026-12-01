@@ -22,6 +22,7 @@ pytest.importorskip("pytest_homeassistant_custom_component")
 from homeassistant.components import persistent_notification
 from homeassistant.components.automation.config import AUTOMATION_BLUEPRINT_SCHEMA
 from homeassistant.components.blueprint.models import Blueprint, BlueprintInputs
+from homeassistant.components.trace.const import DATA_TRACE
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.setup import async_setup_component
@@ -356,6 +357,25 @@ async def test_failed_grok_request_sends_the_failure_text(
         recorder.phone[0]["message"]
         == "Grok check failed. Please read the release notes yourself."
     )
+
+
+async def test_trace_of_a_check_survives_a_day_of_idle_ticks(
+    hass, freezer, recorder
+) -> None:
+    """Jeder leere Takt belegt eine Spur; die einer echten Prüfung darf davon nicht verdrängt werden."""
+    await setup(hass, freezer, delay_hours=1)
+    set_update(hass, CORE, "on")
+    await hass.async_block_till_done()
+    await advance(hass, freezer, timedelta(hours=1, minutes=20))
+    assert len(recorder.phone) == 1
+    await advance(hass, freezer, timedelta(hours=23))
+    kinds = [
+        trace.as_short_dict()["script_execution"]
+        for traces in hass.data[DATA_TRACE].values()
+        for trace in traces.values()
+    ]
+    assert "finished" in kinds
+    assert kinds.count("failed_conditions") > 5
 
 
 async def test_idle_ticks_do_not_run_the_actions(hass, freezer, recorder) -> None:

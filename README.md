@@ -74,6 +74,7 @@ tap_action:
 - **Datenschutz:** An xAI gehen der Name der Komponente, beide Versionsnummern, der Link zu den Release-Notes und deine optionale Beschreibung. Keine Zustände von Entitäten.
 - **Zeitpunkt:** Installierst du das Update vor Ablauf der Wartezeit, entfällt die Prüfung. Ein Neustart von Home Assistant während der Wartezeit lässt sie nicht ausfallen: Für Updates, die noch offen sind, beginnt die Wartezeit von vorn. Ohne den optionalen Text-Helfer wird ein Update, das nach einem Neustart noch offen ist, nach der Wartezeit ein weiteres Mal geprüft.
 - **Bekannter Fehler in der Integration (v1.11.1):** Mit eingeschaltetem *Send user name* schlagen Anfragen von Nutzern ohne verknüpfte Person fehl. Die Option ausschalten, bis der Fehler in der Integration behoben ist.
+- **Fehlersuche:** Was bei einer Prüfung passiert ist, zeigt ihre Spur (Automation öffnen → ⋮ → Spuren). Leere Viertelstundentakte stehen dort als „Bedingungen nicht erfüllt“; die Automation hebt 100 Spuren auf, die einer Prüfung bleibt damit gut einen Tag sichtbar.
 - Grok kann sich irren. Nimm die Einschätzung als Hinweis und lies bei allem Wichtigen die Release-Notes.
 
 ## Entwicklung

@@ -2,12 +2,13 @@
 
 Alle wichtigen Änderungen am Blueprint. Die Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 
-## 1.1.0 – unveröffentlicht
+## 1.1.0 – 2026-12-01
 
 ### Geändert
 
 - **Die Wartezeit übersteht Neustarts.** Statt eines Zustandsauslösers mit `for:` (den Home Assistant bei jedem Neustart zurücksetzt) sucht die Automation alle 15 Minuten nach Updates, deren Wartezeit abgelaufen ist. Ein Neustart während der Wartezeit lässt die Prüfung nicht mehr ausfallen; für Updates, die noch offen sind, beginnt die Wartezeit von vorn.
-- Automatische Läufe gibt es nur, wenn etwas fällig ist. Leere Takte hinterlassen keine Spuren und ändern „zuletzt ausgelöst“ nicht.
+- Automatische Läufe gibt es nur, wenn etwas fällig ist. Leere Takte ändern „zuletzt ausgelöst“ nicht.
+- Die Automation hebt 100 Spuren auf statt der üblichen fünf. Jeder leere Viertelstundentakt belegt eine Spur („Bedingungen nicht erfüllt“); mit fünf Spuren war die einer echten Prüfung nach 75 Minuten verdrängt und ein fehlgeschlagener Lauf nicht mehr nachzusehen. 100 Spuren reichen für gut einen Tag.
 
 ### Neu
 
