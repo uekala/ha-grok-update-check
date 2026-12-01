@@ -358,6 +358,27 @@ async def test_failed_grok_request_sends_the_failure_text(
     )
 
 
+async def test_trace_of_a_check_survives_a_day_of_idle_ticks(
+    hass, freezer, recorder, hass_ws_client
+) -> None:
+    """Jeder leere Takt belegt eine Spur; die einer echten Prüfung darf davon nicht verdrängt werden."""
+    # Die Spuren über dieselbe Schnittstelle lesen wie die Oberfläche von Home Assistant.
+    # Anmelden, bevor die Testuhr verstellt wird: Das Zugriffstoken gilt nur zur echten Zeit.
+    client = await hass_ws_client()
+    await setup(hass, freezer, delay_hours=1)
+    set_update(hass, CORE, "on")
+    await hass.async_block_till_done()
+    await advance(hass, freezer, timedelta(hours=1, minutes=20))
+    assert len(recorder.phone) == 1
+    await advance(hass, freezer, timedelta(hours=23))
+    await client.send_json({"id": 1, "type": "trace/list", "domain": "automation"})
+    response = await client.receive_json()
+    assert response["success"]
+    kinds = [trace["script_execution"] for trace in response["result"]]
+    assert "finished" in kinds
+    assert kinds.count("failed_conditions") > 5
+
+
 async def test_idle_ticks_do_not_run_the_actions(hass, freezer, recorder) -> None:
     await setup(hass, freezer, delay_hours=4)
     set_update(hass, CORE, "off")

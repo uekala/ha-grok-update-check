@@ -143,6 +143,12 @@ blueprint:
 mode: queued
 max: 10
 
+# Jeder Viertelstundentakt belegt eine Spur, auch wenn nichts fällig ist. Mit den
+# üblichen fünf Spuren wäre die einer echten Prüfung nach 75 Minuten verdrängt;
+# 100 Spuren reichen für gut einen Tag.
+trace:
+  stored_traces: 100
+
 # Statt eines Zustandsauslösers mit "for:" (den Home Assistant bei jedem
 # Neustart zurücksetzt) sucht die Automation alle 15 Minuten nach Updates, deren
 # Wartezeit abgelaufen ist. Jedes Update ist in genau einem dieser
